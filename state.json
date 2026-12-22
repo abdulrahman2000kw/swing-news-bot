@@ -1,39 +1,112 @@
 {
  "dates_cache": {
   "10": {
-   "dates": [],
-   "on": "2026-12-23"
+   "dates": [
+    "2027-01-13",
+    "2027-02-11",
+    "2027-03-10",
+    "2027-04-13",
+    "2027-05-12",
+    "2027-06-10",
+    "2027-07-14",
+    "2027-08-11",
+    "2027-09-14",
+    "2027-10-14",
+    "2027-11-10",
+    "2027-12-10"
+   ],
+   "on": "2026-12-23",
+   "v": 2
   },
   "46": {
    "dates": [
-    "2026-12-15"
+    "2026-12-15",
+    "2027-01-14",
+    "2027-02-12",
+    "2027-03-12",
+    "2027-04-14",
+    "2027-05-13",
+    "2027-06-11",
+    "2027-07-15",
+    "2027-08-10",
+    "2027-09-10",
+    "2027-10-15",
+    "2027-11-12",
+    "2027-12-15"
    ],
-   "on": "2026-12-23"
+   "on": "2026-12-23",
+   "v": 2
   },
   "50": {
-   "dates": [],
-   "on": "2026-12-23"
+   "dates": [
+    "2027-01-08",
+    "2027-02-05",
+    "2027-03-05",
+    "2027-04-02",
+    "2027-05-07",
+    "2027-06-04",
+    "2027-07-02",
+    "2027-08-06",
+    "2027-09-03",
+    "2027-10-08",
+    "2027-11-05",
+    "2027-12-03"
+   ],
+   "on": "2026-12-23",
+   "v": 2
   },
   "53": {
    "dates": [
-    "2026-12-23"
+    "2026-12-23",
+    "2027-01-28",
+    "2027-04-29",
+    "2027-07-29",
+    "2027-10-28"
    ],
-   "on": "2026-12-23"
+   "on": "2026-12-23",
+   "v": 2
   },
   "54": {
    "dates": [
-    "2026-12-23"
+    "2026-12-23",
+    "2027-01-28",
+    "2027-02-25",
+    "2027-03-31",
+    "2027-04-29",
+    "2027-05-27",
+    "2027-06-25",
+    "2027-07-29",
+    "2027-08-25",
+    "2027-09-30",
+    "2027-10-28",
+    "2027-11-24",
+    "2027-12-22"
    ],
-   "on": "2026-12-23"
+   "on": "2026-12-23",
+   "v": 2
   },
   "9": {
    "dates": [
-    "2026-12-16"
+    "2026-12-16",
+    "2027-01-15",
+    "2027-02-17",
+    "2027-03-16",
+    "2027-04-16",
+    "2027-05-14",
+    "2027-06-16",
+    "2027-07-16",
+    "2027-08-16",
+    "2027-09-16",
+    "2027-10-15",
+    "2027-11-16",
+    "2027-12-15"
    ],
-   "on": "2026-12-23"
+   "on": "2026-12-23",
+   "v": 2
   }
  },
  "done": {},
+ "err_count": 1,
  "fed_seen": [
   "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
   "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
@@ -49,10 +122,26 @@
   "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260819a.htm",
   "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
   "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260714a.htm",
-  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260709a.htm"
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260709a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260714a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260819a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916b.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260709a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260825a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm"
  ],
  "last_obs": {
   "46": "2026-11-01",
+  "50": "2026-11-01",
   "53": "2026-07-01",
   "54": "2026-10-01",
   "9": "2026-11-01"
