@@ -63,6 +63,20 @@ RELEASES = {
 }
 RELEASE_TIME = (8, 30)
 
+# مواعيد 2027 الرسمية من جدول البيت الأبيض (OMB) لمؤشرات الاقتصاد الفيدرالية الرئيسية
+# المصدر: whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf (مطابقة لتقويم BLS و BEA)
+# FRED ما ينشر مواعيد مستقبلية لهالبيانات، فهذي المرجع الأساسي
+# ⚠️ حدّثها كل سنة
+_SCHED_2027 = {
+    50: [8, 5, 5, 2, 7, 4, 2, 6, 3, 8, 5, 3],              # الوظائف NFP
+    10: [13, 11, 10, 13, 12, 10, 14, 11, 14, 14, 10, 10],  # CPI
+    46: [14, 12, 12, 14, 13, 11, 15, 10, 10, 15, 12, 15],  # PPI
+    54: [28, 25, 31, 29, 27, 25, 29, 25, 30, 28, 24, 22],  # PCE
+    9: [15, 17, 16, 16, 14, 16, 16, 16, 16, 15, 16, 15],   # مبيعات التجزئة
+}
+OFFICIAL_SCHEDULE = {rid: [f"2027-{m:02d}-{d:02d}" for m, d in enumerate(days, 1)] for rid, days in _SCHED_2027.items()}
+OFFICIAL_SCHEDULE[53] = ["2027-01-28", "2027-04-29", "2027-07-29", "2027-10-28"]  # GDP التقدير الأولي
+
 # مواعيد قرار الفائدة (اليوم الثاني من الاجتماع) من موقع الفيدرالي — الجدول المعدّل 12/11/2026
 # اجتماع 26-27 أكتوبر 2027 مخصص لنقاش الاستراتيجية وما فيه قرار
 # ⚠️ حدّث هالقائمة كل سنة من: federalreserve.gov/monetarypolicy/fomccalendars.htm
@@ -256,13 +270,18 @@ def release_dates(state, rid):
     cache = state.setdefault("dates_cache", {})
     today = now_kw().date().isoformat()
     c = cache.get(str(rid))
-    if c and c.get("on") == today:
+    if c and c.get("on") == today and c.get("v") == 2:
         return c["dates"]
     start = (now_kw().date() - dt.timedelta(days=10)).isoformat()
-    data = fred("release/dates", release_id=rid, realtime_start=start, realtime_end="9999-12-31",
-                include_release_dates_with_no_data="true", sort_order="asc", limit=40)
-    dates = sorted({d["date"] for d in data.get("release_dates", [])})
-    cache[str(rid)] = {"on": today, "dates": dates}
+    try:
+        data = fred("release/dates", release_id=rid, realtime_start=start, realtime_end="9999-12-31",
+                    include_release_dates_with_no_data="true", sort_order="asc", limit=40)
+        found = {d["date"] for d in data.get("release_dates", [])}
+    except Exception as ex:
+        print(f"FRED release/dates {rid}: {ex}")
+        found = set()
+    dates = sorted(found | {d for d in OFFICIAL_SCHEDULE.get(rid, []) if d >= start})
+    cache[str(rid)] = {"on": today, "dates": dates, "v": 2}
     return dates
 
 
