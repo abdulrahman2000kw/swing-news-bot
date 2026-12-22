@@ -205,17 +205,38 @@ def obs(series, n=15):
     return out
 
 
+def _shift(date_str, months):
+    d = dt.date.fromisoformat(date_str)
+    m = d.month - 1 + months
+    return dt.date(d.year + m // 12, m % 12 + 1, 1).isoformat()
+
+
+def _change(series, back):
+    """التغير % عن قبل `back` شهر — بالتاريخ، عشان لو فيه شهر ناقص (مثل إغلاق الحكومة) ما يغلط"""
+    o = obs(series, 30)
+    v = dict(o)
+    d0 = o[0][0]
+
+    def ch(a, b):
+        return (v[a] / v[b] - 1) * 100 if a in v and b in v else None
+
+    d1 = _shift(d0, -1)
+    return d0, ch(d0, _shift(d0, -back)), ch(d1, _shift(d1, -back))
+
+
 def mm(series):
-    o = obs(series, 4)
-    return o[0][0], (o[0][1] / o[1][1] - 1) * 100, (o[1][1] / o[2][1] - 1) * 100
+    return _change(series, 1)
 
 
 def yy(series):
-    o = obs(series, 14)
-    return o[0][0], (o[0][1] / o[12][1] - 1) * 100, (o[1][1] / o[13][1] - 1) * 100
+    return _change(series, 12)
 
 
 def line(label, cur, prev, unit="%", dec=1):
+    if cur is None:
+        return f"• {label}: غير متوفر"
+    if prev is None:
+        return f"• {label}: <b>{cur:.{dec}f}{unit}</b>"
     return f"• {label}: <b>{cur:.{dec}f}{unit}</b> {arrow(round(cur, dec), round(prev, dec))} (السابق {prev:.{dec}f}{unit})"
 
 
