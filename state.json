@@ -1,0 +1,61 @@
+{
+ "dates_cache": {
+  "10": {
+   "dates": [],
+   "on": "2026-12-23"
+  },
+  "46": {
+   "dates": [
+    "2026-12-15"
+   ],
+   "on": "2026-12-23"
+  },
+  "50": {
+   "dates": [],
+   "on": "2026-12-23"
+  },
+  "53": {
+   "dates": [
+    "2026-12-23"
+   ],
+   "on": "2026-12-23"
+  },
+  "54": {
+   "dates": [
+    "2026-12-23"
+   ],
+   "on": "2026-12-23"
+  },
+  "9": {
+   "dates": [
+    "2026-12-16"
+   ],
+   "on": "2026-12-23"
+  }
+ },
+ "done": {},
+ "fed_seen": [
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916b.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260825a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260819a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260714a.htm",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260709a.htm"
+ ],
+ "last_obs": {
+  "46": "2026-11-01",
+  "53": "2026-07-01",
+  "54": "2026-10-01",
+  "9": "2026-11-01"
+ },
+ "reminded": []
+}
