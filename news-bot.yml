@@ -1,0 +1,68 @@
+name: SWING ARROW News Bot
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"    # كل 5 دقايق 24 ساعة: تنبيهات + نتايج الأخبار + الفيدرالي
+    - cron: "1 5 * * 1-5"    # أخبار اليوم: 8:01 الصبح بتوقيت الكويت (الاثنين - الجمعة)
+    - cron: "3 6 * * 6"      # ملخص الأسبوع: السبت 9:03 الصبح بتوقيت الكويت
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "وش تبي تشغّل؟"
+        required: true
+        default: test
+        type: choice
+        options: [test, getid, daily, weekly, cot, watch]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Choose mode
+        id: m
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "1 5 * * 1-5" ]; then
+            echo "mode=daily" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "3 6 * * 6" ]; then
+            echo "mode=weekly" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=watch" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python bot.py ${{ steps.m.outputs.mode }}
+
+      # يحفظ ذاكرة البوت (وش أرسل) — وهذا بعد يخلي GitHub ما يوقف الجدولة
+      - name: Save state
+        if: always()
+        run: |
+          [ -f state.json ] || exit 0
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "update state"
+          git pull --rebase -X theirs || true
+          git push
